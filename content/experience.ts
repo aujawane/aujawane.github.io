@@ -1,13 +1,5 @@
-export type ExperienceGroupId = "professional" | "leadership";
-
-export const experienceGroups: Record<ExperienceGroupId, { label: string }> = {
-  professional: { label: "Professional Experience" },
-  leadership: { label: "Leadership & Teaching" },
-};
-
-export type ExperienceEntry = {
+export type RoleEntry = {
   id: string;
-  group: ExperienceGroupId;
   organization: string;
   role: string;
   dates: string;
@@ -15,10 +7,9 @@ export type ExperienceEntry = {
   outcomes: string[];
 };
 
-export const experience: ExperienceEntry[] = [
+export const experience: RoleEntry[] = [
   {
     id: "zip-launchpad",
-    group: "professional",
     organization: "ZIP Launchpad",
     role: "AI & Software Engineering Intern",
     dates: "May 2026 – Present",
@@ -31,7 +22,6 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "gradeflow",
-    group: "professional",
     organization: "GradeFlow",
     role: "Software Engineering Intern",
     dates: "February 2026 – Present",
@@ -45,7 +35,6 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "pares-ai",
-    group: "professional",
     organization: "Pares AI",
     role: "Software Development Intern",
     dates: "July 2025 – October 2025",
@@ -54,32 +43,6 @@ export const experience: ExperienceEntry[] = [
     outcomes: [
       "Built a Python ETL pipeline transforming and loading 10,000+ CSV records into Supabase/PostgreSQL, reducing manual data-ingestion time by 86%",
       "Shipped 5+ production frontend enhancements and bug fixes for a CRM, contributing across REST APIs, SQL, Git, Docker, and CI/CD workflows",
-    ],
-  },
-  {
-    id: "eleet-coders-club",
-    group: "leadership",
-    organization: "eLeet Coders Club",
-    role: "Co-President",
-    dates: "February 2026 – Present",
-    narrative:
-      "eLeet Coders Club is SDSU's technical interview-preparation organization, serving 50+ students. As Co-President, I help lead the club's strategy and technical programming while mentoring students through their own interview preparation.",
-    outcomes: [
-      "Organize LeetCode workshops, resume reviews, hackathons, and industry speaker events",
-      "Mentor students in data structures, algorithms, and technical interview preparation",
-    ],
-  },
-  {
-    id: "sdsu-si-leader",
-    group: "leadership",
-    organization: "San Diego State University",
-    role: "Supplemental Instruction Leader",
-    dates: "January 2024 – Present",
-    narrative:
-      "As a Supplemental Instruction Leader at SDSU, I run weekly collaborative study sessions for Calculus I, helping students build stronger conceptual understanding and problem-solving habits outside the classroom.",
-    outcomes: [
-      "Facilitate 2+ weekly Calculus I sessions",
-      "Contributed to a 15.8% increase in average grades and a 14% higher course passing rate among participating students",
     ],
   },
 ];

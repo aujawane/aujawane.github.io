@@ -1,7 +1,9 @@
 import { ExperienceSection } from "@/components/experience-section";
 import { Hero } from "@/components/hero";
+import { LeadershipSection } from "@/components/leadership-section";
 import { ParfaitSection } from "@/components/parfait-section";
 import { SiteHeader } from "@/components/site-header";
+import { TechnicalFocusSection } from "@/components/technical-focus-section";
 
 export default function Home() {
   return (
@@ -20,8 +22,16 @@ export default function Home() {
           <ParfaitSection />
         </section>
 
-        <section id="experience" aria-label="Experience and leadership">
+        <section id="experience" aria-label="Experience">
           <ExperienceSection />
+        </section>
+
+        <section id="leadership" aria-label="Leadership">
+          <LeadershipSection />
+        </section>
+
+        <section id="technical-focus" aria-label="Technical focus">
+          <TechnicalFocusSection />
         </section>
       </main>
     </>
