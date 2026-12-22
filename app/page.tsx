@@ -1,39 +1,24 @@
-import { ExperienceSection } from "@/components/experience-section";
-import { Hero } from "@/components/hero";
-import { LeadershipSection } from "@/components/leadership-section";
-import { ParfaitSection } from "@/components/parfait-section";
-import { SiteHeader } from "@/components/site-header";
-import { TechnicalFocusSection } from "@/components/technical-focus-section";
+import { Contact } from "@/components/home/contact";
+import { Hero } from "@/components/home/hero";
+import { OffTheClock } from "@/components/home/off-the-clock";
+import { About, Education, Experience, ImpactBand, Work } from "@/components/home/sections";
 
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
+    <div className="page">
+      <a className="skip" href="#work">
+        Skip to work
+      </a>
+      <Hero />
       <main>
-        <Hero />
-
-        {/*
-          Selected Work anchor target for the nav link and the hero's
-          "View My Work" CTA. Parfait is the only deep product showcase --
-          GradeFlow was internship work at another company and is not
-          presented as a standalone product section (see experience.ts).
-        */}
-        <section id="work" aria-label="Selected work">
-          <ParfaitSection />
-        </section>
-
-        <section id="experience" aria-label="Experience">
-          <ExperienceSection />
-        </section>
-
-        <section id="leadership" aria-label="Leadership">
-          <LeadershipSection />
-        </section>
-
-        <section id="technical-focus" aria-label="Technical focus">
-          <TechnicalFocusSection />
-        </section>
+        <About />
+        <ImpactBand />
+        <Work />
+        <Experience />
+        <Education />
+        <OffTheClock />
+        <Contact />
       </main>
-    </>
+    </div>
   );
 }

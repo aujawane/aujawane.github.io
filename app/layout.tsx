@@ -1,36 +1,36 @@
-import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 
 import "./globals.css";
 
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Aditya Ujawane — Software Engineer",
+  title: "Aditya Ujawane | Software Engineer",
   description:
-    "Aditya Ujawane is a software engineer focused on full-stack products, applied AI, and the systems that make them reliable. Seeking 2027 New Grad Software Engineering and Forward Deployed Engineering opportunities.",
+    "Aditya Ujawane is a software engineer who builds AI products end to end. Looking for 2027 new grad roles in software, product, AI and forward deployed engineering.",
+  openGraph: {
+    title: "Aditya Ujawane | Software Engineer",
+    description: "I build AI products end to end.",
+    type: "website",
+  },
 };
 
-/**
- * Sets data-theme on <html> before first paint, so the correct theme is
- * already applied by the time React hydrates -- avoids a flash of the
- * wrong theme. Runs synchronously, before Tailwind's CSS variables are
- * read for the first paint.
- */
-const themeInitScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem("theme");
-    var theme =
-      stored === "light" || stored === "dark"
-        ? stored
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-  } catch (error) {
-    document.documentElement.setAttribute("data-theme", "light");
-  }
-})();
-`;
+export const viewport: Viewport = {
+  themeColor: "#8A8F93",
+};
 
 export default function RootLayout({
   children,
@@ -38,10 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
+    <html lang="en" className={`${interTight.variable} ${jetbrainsMono.variable}`}>
       <body>{children}</body>
     </html>
   );
