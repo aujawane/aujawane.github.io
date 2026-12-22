@@ -36,7 +36,7 @@ export const hero = {
   headline: "I build AI products end to end.",
   paragraphs: [
     "Software engineer finishing my Computer Science degree at San Diego State. I enjoy owning the entire journey, from understanding the problem and shaping the product to shipping it and seeing it make a real impact.",
-    "Currently building Parfait and bringing founders' ideas to life through AI at ZIP Launchpad.",
+    "Currently building Parfait and bringing founders' ideas to life at ZIP Launchpad.",
   ],
   portrait: { src: "/images/hero-portrait.webp", alt: "Aditya Ujawane" },
 };
