@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 
-import { contact, profile, socials } from "@/content/portfolio";
+import { contact, nav, profile, socials } from "@/content/portfolio";
 
 import { ContactPanel } from "./contact-panel";
 import { SocialIcon } from "./icons";
@@ -90,12 +90,73 @@ export function Contact() {
         </div>
 
         <footer className="site-foot">
-          <p>
-            <strong suppressHydrationWarning>{time ?? "\u00a0"}</strong> in San Diego
-          </p>
-          <div className="foot-brand">
-            <Image src="/images/logo-full-light.png" alt="</Aditya>" width={110} height={36} style={{ height: 36, width: "auto" }} />
-            <p suppressHydrationWarning>© {new Date().getFullYear()}</p>
+          <div className="foot-cols">
+            <nav className="foot-col" aria-label="Footer">
+              <h3>Menu</h3>
+              <ul>
+                {nav
+                  .filter((n) => n.href.startsWith("#"))
+                  .map((n) => (
+                    <li key={n.label}>
+                      <a className="foot-link" href={n.href}>
+                        {n.label}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+            <div className="foot-col">
+              <h3>Socials</h3>
+              <ul>
+                {socials
+                  .filter((s) => s.href?.startsWith("http"))
+                  .map((s) => (
+                    <li key={s.label}>
+                      <a className="foot-link" href={s.href!} target="_blank" rel="noopener">
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+            <div className="foot-col foot-col-contact">
+              <h3>Contact</h3>
+              <ul>
+                <li>
+                  <button type="button" className="foot-link" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+                    Send a message
+                  </button>
+                </li>
+                <li>
+                  <a className="foot-link" href={`mailto:${profile.email}`}>
+                    {profile.email}
+                  </a>
+                </li>
+                <li>
+                  <a className="foot-link" href={profile.resumeHref} target="_blank" rel="noopener">
+                    Resume ↗
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div className="foot-col">
+              <h3>Local time</h3>
+              <p className="foot-time">
+                <strong suppressHydrationWarning>{time ?? "\u00a0"}</strong>
+                <br />
+                San Diego, California
+              </p>
+            </div>
+          </div>
+
+          <div className="foot-bottom">
+            <div className="foot-brand">
+              <Image src="/images/logo-full-light.png" alt="</Aditya>" width={110} height={36} style={{ height: 36, width: "auto" }} />
+              <p suppressHydrationWarning>© {new Date().getFullYear()} {profile.name}</p>
+            </div>
+            <a className="to-top" href="#top" aria-label="Back to top">
+              <span aria-hidden="true">↑</span>
+            </a>
           </div>
         </footer>
       </div>

@@ -24,10 +24,12 @@ export function LogoIcon() {
       <path d={BODY_TOP} fill="#141517" />
       <path d={BODY_BOTTOM} fill="#141517" />
       <rect x="7" y="7" width="36" height="31" rx="1.6" fill="#FFFFFF" />
-      <g fill="#8A8F93" shapeRendering="crispEdges">
-        {heartCells(2.4, 14.2, 12.9)}
+      <g className="logo-heart">
+        <g className="logo-heart-cells" shapeRendering="crispEdges">
+          {heartCells(2.4, 14.2, 12.9)}
+        </g>
+        <rect x="16.6" y="15.3" width="2.4" height="4.8" fill="#FFFFFF" shapeRendering="crispEdges" />
       </g>
-      <rect x="16.6" y="15.3" width="2.4" height="4.8" fill="#FFFFFF" shapeRendering="crispEdges" />
     </svg>
   );
 }

@@ -185,11 +185,24 @@ a {
   height: 64px;
   width: auto;
   margin: -9px 0;
+}
+/* On hover the logo's heart turns red and grows a little. */
+.logo-heart {
+  transform-box: fill-box;
+  transform-origin: center;
   transition: transform 0.4s var(--ease-pop);
 }
-.logo:hover svg,
-.logo:focus-visible svg {
-  transform: rotate(-3deg) scale(1.06);
+.logo-heart-cells {
+  fill: #8a8f93;
+  transition: fill 0.25s ease;
+}
+.logo:hover .logo-heart,
+.logo:focus-visible .logo-heart {
+  transform: scale(1.18);
+}
+.logo:hover .logo-heart-cells,
+.logo:focus-visible .logo-heart-cells {
+  fill: #e5383b;
 }
 .site-nav {
   display: flex;
@@ -1127,26 +1140,138 @@ a {
   outline-offset: 4px;
 }
 .site-foot {
-  margin-top: 72px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  font-size: 14px;
+  margin-top: 88px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
   color: var(--dim);
 }
 .site-foot p {
   margin: 0;
 }
-.site-foot strong {
+.foot-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+.foot-col h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.foot-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+/* Links get an orange underline that sweeps in from the left. */
+.foot-link {
+  display: inline;
+  padding: 0 0 3px;
+  border: 0;
+  font: inherit;
+  font-size: 17px;
+  color: var(--paper);
+  text-decoration: none;
+  cursor: pointer;
+  background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 1px no-repeat;
+  transition:
+    background-size 0.35s var(--ease-out),
+    color 0.2s ease;
+  overflow-wrap: anywhere;
+}
+.foot-link:hover,
+.foot-link:focus-visible {
+  background-size: 100% 1px;
+}
+.foot-link:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+.foot-time {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.foot-time strong {
+  font-size: 17px;
   font-weight: 400;
   color: var(--paper);
+}
+.foot-bottom {
+  margin-top: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
 }
 .foot-brand {
   display: flex;
   align-items: center;
   gap: 20px;
+  font-size: 14px;
+}
+.to-top {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper);
+  font-size: 20px;
+  text-decoration: none;
+  transition:
+    transform 0.35s var(--ease-pop),
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+.to-top:hover,
+.to-top:focus-visible {
+  transform: translateY(-4px);
+  background: var(--line);
+}
+.to-top:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  .foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .site-foot {
+    margin-top: 64px;
+    padding-top: 40px;
+  }
+  .foot-cols {
+    gap: 32px 20px;
+  }
+  .foot-link {
+    font-size: 16px;
+  }
+  /* The email address needs the full width to stay on one line. */
+  .foot-col-contact {
+    grid-column: 1 / -1;
+  }
+  .foot-bottom {
+    margin-top: 44px;
+  }
+  .foot-brand {
+    gap: 14px;
+  }
+  .foot-brand p {
+    white-space: nowrap;
+  }
 }
 
 /* ---------- Contact panel ---------- */
