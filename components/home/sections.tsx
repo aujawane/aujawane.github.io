@@ -14,6 +14,7 @@ import {
 } from "@/content/portfolio";
 
 import { GradCap } from "./icons";
+import { RevealCard, TiltCard } from "./tilt-card";
 
 export function About() {
   return (
@@ -35,8 +36,27 @@ export function About() {
           ))}
         </div>
         <div className="about-side">
-          <a className="blob resume-blob" href={profile.resumeHref} target="_blank" rel="noopener">
-            Resume ↓
+          <a
+            className="resume-peek"
+            href={profile.resumeHref}
+            target="_blank"
+            rel="noopener"
+            aria-label="Resume (PDF, opens in a new tab)"
+          >
+            <span className="resume-pocket" aria-hidden="true">
+              <span className="resume-paper">
+                <span className="rp-name" />
+                <span className="rp-accent" />
+                <span />
+                <span />
+                <span className="rp-short" />
+                <span />
+                <span className="rp-short" />
+              </span>
+            </span>
+            <span className="resume-pill">
+              Resume <span className="resume-arrow">↗</span>
+            </span>
           </a>
         </div>
       </div>
@@ -78,6 +98,15 @@ function Shot({ project, sizes, priority }: { project: Project; sizes: string; p
           style={{ objectFit: image.fit, objectPosition: image.fit === "cover" ? "top" : "center" }}
         />
       </div>
+      {project.stack && project.stack.length > 0 && (
+        <ul className="proj-stack" aria-label="Tech stack">
+          {project.stack.map((tag, i) => (
+            <li key={tag} style={{ transitionDelay: `${0.12 + i * 0.05}s` }}>
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -95,25 +124,27 @@ export function Work() {
   return (
     <section id="work" className="work section" aria-label="Work">
       <div className="wrap">
-        <article className="proj proj-featured">
-          <Shot project={featuredProject} sizes="(max-width: 1336px) 100vw, 1240px" />
-          <div className="proj-body">
-            <h2>{featuredProject.name}</h2>
-            <p>{featuredProject.description}</p>
-            <ProjectLink project={featuredProject} />
-          </div>
-        </article>
+        <div className="tilt-stage">
+          <TiltCard className="proj proj-featured">
+            <Shot project={featuredProject} sizes="(max-width: 1336px) 100vw, 1240px" />
+            <div className="proj-body">
+              <h2>{featuredProject.name}</h2>
+              <p>{featuredProject.description}</p>
+              <ProjectLink project={featuredProject} />
+            </div>
+          </TiltCard>
+        </div>
 
         <div className="proj-grid">
           {projects.map((project) => (
-            <article key={project.name} className="proj">
+            <RevealCard key={project.name} className="proj proj-card">
               <Shot project={project} sizes="(max-width: 1100px) 100vw, 620px" />
               <div className="proj-body">
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <ProjectLink project={project} />
               </div>
-            </article>
+            </RevealCard>
           ))}
         </div>
       </div>

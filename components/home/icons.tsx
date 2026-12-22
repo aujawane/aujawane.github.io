@@ -24,7 +24,7 @@ export function LogoIcon() {
       <path d={BODY_TOP} fill="#141517" />
       <path d={BODY_BOTTOM} fill="#141517" />
       <rect x="7" y="7" width="36" height="31" rx="1.6" fill="#FFFFFF" />
-      <g fill="#FF6B3D" shapeRendering="crispEdges">
+      <g fill="#8A8F93" shapeRendering="crispEdges">
         {heartCells(2.4, 14.2, 12.9)}
       </g>
       <rect x="16.6" y="15.3" width="2.4" height="4.8" fill="#FFFFFF" shapeRendering="crispEdges" />
@@ -41,19 +41,26 @@ export function PixelHeart() {
   );
 }
 
-export function ArrowDownRight() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141517" strokeWidth="1.5" aria-hidden="true">
-      <path d="M5 5l14 14M19 8v11H8" />
-    </svg>
-  );
-}
+/**
+ * Wireframe globe that spins. Each meridian is the front half of a great
+ * circle; squashing it horizontally with sin(longitude) makes it sweep from
+ * the left edge to the right edge, then it hides while it is on the back.
+ */
+const MERIDIANS = 6;
 
 export function Globe() {
   return (
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.5" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9M4.5 7.5h15M4.5 16.5h15" />
+    <svg className="globe" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" strokeWidth="1.6" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" />
+      <path d="M4 24h40M8.7 11.1h30.6M8.7 36.9h30.6" />
+      {Array.from({ length: MERIDIANS }, (_, i) => (
+        <path
+          key={i}
+          className="meridian"
+          d="M24 4A20 20 0 0 1 24 44"
+          style={{ animationDelay: `${(-i * 6) / MERIDIANS}s` }}
+        />
+      ))}
     </svg>
   );
 }

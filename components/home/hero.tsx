@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { hero, nav, profile } from "@/content/portfolio";
 
-import { ArrowDownRight, Globe, LogoIcon } from "./icons";
+import { Globe, LogoIcon } from "./icons";
 import { MobileMenu } from "./mobile-menu";
 
 export function Hero() {
@@ -44,13 +44,6 @@ export function Hero() {
         </nav>
         <MobileMenu />
       </header>
-
-      <div className="hero-role">
-        <ArrowDownRight />
-        {profile.roleLines[0]}
-        <br />
-        {profile.roleLines[1]}
-      </div>
 
       <div className="hero-intro">
         <div className="locator">
