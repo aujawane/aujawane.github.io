@@ -26,6 +26,11 @@ export const metadata: Metadata = {
     description: "I build AI products end to end.",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aditya Ujawane | Software Engineer",
+    description: "I build AI products end to end.",
+  },
 };
 
 export const viewport: Viewport = {
